@@ -1,0 +1,31 @@
+digraph Architecture {
+    label="Архитектура SaltStack";
+    labelloc=t; fontsize=20; fontname="Arial";
+    rankdir=TB; splines=ortho; nodesep=0.8; ranksep=0.7;
+    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
+    
+    master [label="Salt Master\nsalt-master\nПорт 4505 (pub)\nПорт 4506 (req)\nХранилище ключей\n/srv/salt/ (состояния)", fillcolor="#A5D6A7", style=filled];
+    
+    subgraph cluster_minions {
+        label="Salt Minions (3 сервера)";
+        style=filled; fillcolor="#FFF3E0"; fontsize=13;
+        m1 [label="salt-minion1\nNginx + iptables", fillcolor="#FFE0B2", style=filled];
+        m2 [label="salt-minion2\nNginx + iptables", fillcolor="#FFE0B2", style=filled];
+        m3 [label="salt-minion3\nNginx + iptables", fillcolor="#FFE0B2", style=filled];
+    }
+    
+    subgraph cluster_states {
+        label="Salt States (/srv/salt/)";
+        style=filled; fillcolor="#E8F0FE"; fontsize=13;
+        top [label="top.sls\nЦели ('*')\nСостояния:\n- nginx\n- iptables", shape=note, fillcolor="#BBDEFB", style=filled];
+        nginx [label="nginx/init.sls\nУстановка Nginx\nЗапуск сервиса", shape=note, fillcolor="#BBDEFB", style=filled];
+        iptables [label="iptables/init.sls\nУстановка пакета\nПравила port 80,22", shape=note, fillcolor="#BBDEFB", style=filled];
+    }
+    
+    master -> m1 [label="salt '*' state.apply", color="#34A853", penwidth=2];
+    master -> m2 [color="#34A853"];
+    master -> m3 [color="#34A853"];
+    master -> top;
+    top -> nginx;
+    top -> iptables;
+}

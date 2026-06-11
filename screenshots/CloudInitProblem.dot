@@ -1,0 +1,31 @@
+digraph CloudInitProblem {
+    label="Проблема Cloud-Init в Proxmox и её решение";
+    labelloc=t; fontsize=18; fontname="Arial";
+    rankdir=TB; splines=ortho; nodesep=0.7; ranksep=0.5;
+    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
+    
+    subgraph cluster_problem {
+        label="Проблема: Terraform + snippets";
+        style=filled; fillcolor="#FFEBEE"; fontsize=13;
+        tf [label="Terraform\nresource cloud_init\ncontent_type = snippets\ndatastore_id = local", fillcolor="#FFCDD2", style=filled];
+        error [label="ОШИБКА\nlocal does not support\ncontent type snippets\n\nПоддерживает только:\nbackup, import, iso, vztmpl", shape=octagon, fillcolor="#EF9A9A", style=filled];
+        tf -> error;
+    }
+    
+    subgraph cluster_why {
+        label="Почему";
+        style=filled; fillcolor="#FFF3E0"; fontsize=13;
+        reason [label="Proxmox storage 'local'\nтипа 'dir' (/var/lib/vz)\nне имеет поддиректории\nsnippets/\n\nSnippets должны быть\nв отдельном storage\nили в /var/lib/vz/snippets/", shape=note, fillcolor="#FFE0B2", style=filled];
+    }
+    
+    subgraph cluster_solution {
+        label="Решение";
+        style=filled; fillcolor="#E6F4EA"; fontsize=13;
+        sol1 [label="Способ 1: CLI (мы использовали)\nqm set 200 --ide2 local-lvm:cloudinit\nqm set 200 --ciuser ubuntu --sshkey ...\n\nCloud-init диск на local-lvm\nработает всегда", fillcolor="#C8E6C9", style=filled];
+        sol2 [label="Способ 2: Добавить storage\npvesm add dir snippets\n  --path /var/lib/vz/snippets\n  --content snippets\n\nПосле этого Terraform\nсможет использовать snippets", fillcolor="#C8E6C9", style=filled];
+    }
+    
+    error -> reason;
+    reason -> sol1;
+    reason -> sol2;
+}

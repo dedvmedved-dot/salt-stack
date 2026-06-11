@@ -1,0 +1,39 @@
+digraph TechStack {
+    label="Технологический стек Salt + Proxmox";
+    labelloc=t; fontsize=20; fontname="Arial";
+    rankdir=TB; splines=ortho; nodesep=0.8; ranksep=0.6;
+    node [shape=box, style=rounded, fontname="Arial", fontsize=11];
+    
+    subgraph cluster_salt {
+        label="SaltStack";
+        style=filled; fillcolor="#E6F4EA"; fontsize=13;
+        master [label="Salt Master\n(192.168.0.120)\nЦентральное управление\nХранилище состояний\nФайлы: /srv/salt/", fillcolor="#A5D6A7", style=filled];
+        minion1 [label="Salt Minion 1\n(192.168.0.121)\nВыполняет команды\nNginx + iptables", fillcolor="#C8E6C9", style=filled];
+        minion2 [label="Salt Minion 2\n(192.168.0.122)\nВыполняет команды\nNginx + iptables", fillcolor="#C8E6C9", style=filled];
+        minion3 [label="Salt Minion 3\n(192.168.0.123)\nВыполняет команды\nNginx + iptables", fillcolor="#C8E6C9", style=filled];
+    }
+    
+    subgraph cluster_proxmox {
+        label="Proxmox VE 9.2";
+        style=filled; fillcolor="#FCE8E6"; fontsize=13;
+        pve [label="Proxmox Host\n(192.168.0.200)\nKVM/QEMU\nvmbr0 bridge\nDHCP server", fillcolor="#FFCDD2", style=filled];
+    }
+    
+    subgraph cluster_tools {
+        label="Инструменты";
+        style=filled; fillcolor="#E0E0E0"; fontsize=13;
+        tf [label="Terraform\nСоздание ВМ", fillcolor="#BDBDBD", style=filled];
+        ansible [label="Ansible\nУстановка Salt", fillcolor="#BDBDBD", style=filled];
+    }
+    
+    master -> minion1 [label="ZeroMQ\nкоманды", color="#34A853", penwidth=2];
+    master -> minion2 [color="#34A853", penwidth=2];
+    master -> minion3 [color="#34A853", penwidth=2];
+    pve -> master [label="ВМ 200", style=dashed];
+    pve -> minion1 [label="ВМ 201", style=dashed];
+    pve -> minion2 [label="ВМ 202", style=dashed];
+    pve -> minion3 [label="ВМ 203", style=dashed];
+    tf -> pve [color="#EA4335"];
+    ansible -> master [color="#4285F4"];
+    ansible -> minion1 [color="#4285F4"];
+}

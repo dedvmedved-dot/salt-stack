@@ -1,0 +1,16 @@
+digraph ExecutionFlow {
+    label="Процесс выполнения Salt state.apply";
+    labelloc=t; fontsize=20; fontname="Arial";
+    rankdir=TB; splines=ortho; nodesep=0.6; ranksep=0.4;
+    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
+    
+    s1 [label="1. Команда\nsalt '*' state.apply\nна master", fillcolor="#FCE8E6", style=filled];
+    s2 [label="2. Master читает\ntop.sls\nЦель: '*'\nСостояния: nginx, iptables", fillcolor="#FFF3E0", style=filled];
+    s3 [label="3. Master отправляет\nкоманды minions\nчерез ZeroMQ\nпорт 4505/4506", fillcolor="#E6F4EA", style=filled];
+    s4 [label="4. Minion выполняет\nnginx/init.sls:\n- apt install nginx\n- systemctl start nginx", fillcolor="#F3E5F5", style=filled];
+    s5 [label="5. Minion выполняет\niptables/init.sls:\n- apt install iptables\n- iptables -A INPUT\n  --dport 80 -j ACCEPT", fillcolor="#F3E5F5", style=filled];
+    s6 [label="6. Minion отправляет\nрезультат master", fillcolor="#E8F0FE", style=filled];
+    s7 [label="7. Готово!\n5 succeeded\n0 failed", shape=oval, fillcolor="#A5D6A7", style=filled];
+    
+    s1 -> s2; s2 -> s3; s3 -> s4; s3 -> s5; s4 -> s6; s5 -> s6; s6 -> s7;
+}

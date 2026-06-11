@@ -1,0 +1,4 @@
+sk@skhome01:~/salt-stack$ sudo salt '*' test.ping
+salt-minion1: True
+salt-minion2: True
+salt-minion3: True

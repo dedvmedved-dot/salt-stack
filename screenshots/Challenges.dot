@@ -1,0 +1,25 @@
+digraph Challenges {
+    label="Пройденные трудности";
+    labelloc=t; fontsize=18; fontname="Arial";
+    rankdir=TB; splines=ortho; nodesep=0.7; ranksep=0.5;
+    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
+    start [label="Начало", shape=oval, fillcolor="#E8F0FE", style=filled];
+    
+    p1 [label="KVM сеть не работает\nvirbr0 не создаётся\ndnsmasq падает\nAddress already in use", fillcolor="#FFCDD2", style=filled];
+    s1 [label="Перешли на Proxmox\nгде сеть работает\nиз коробки", fillcolor="#C8E6C9", style=filled];
+    
+    p2 [label="Cloud-init через\nTerraform не работает\nsnippets не поддерживаются", fillcolor="#FFCDD2", style=filled];
+    s2 [label="Использовали\nProxmox CLI\nqm set --ciuser --sshkey", fillcolor="#C8E6C9", style=filled];
+    
+    p3 [label="SSH host key меняется\nпосле перезагрузки ВМ", fillcolor="#FFCDD2", style=filled];
+    s3 [label="Использовали Ansible\nс -o StrictHostKeyChecking=no", fillcolor="#C8E6C9", style=filled];
+    
+    p4 [label="Salt minion ищет\nmaster по имени 'salt'\nвместо IP", fillcolor="#FFCDD2", style=filled];
+    s4 [label="Перезапустили\nsalt-minion service\nпосле конфигурации", fillcolor="#C8E6C9", style=filled];
+    
+    p5 [label="Guest Agent\nне устанавливается\nчерез cloud-init", fillcolor="#FFCDD2", style=filled];
+    s5 [label="Установили вручную\napt install qemu-guest-agent\nлибо добавили в packages\ncloud-init конфига", fillcolor="#C8E6C9", style=filled];
+    
+    success [label="Salt работает!\nNginx + iptables\nна всех minions", shape=oval, fillcolor="#A5D6A7", style=filled, penwidth=2];
+    start -> p1 -> s1 -> p2 -> s2 -> p3 -> s3 -> p4 -> s4 -> p5 -> s5 -> success;
+}

@@ -1,0 +1,4 @@
+sk@skhome01:~/salt-stack$ sudo salt '*' state.apply
+Summary for salt-minion1
+Succeeded: 5 (changed=4)
+Failed:    0

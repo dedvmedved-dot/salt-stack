@@ -1,0 +1,26 @@
+sk@skhome01:~/salt-stack$ find . -type f ! -path "./.git/*" | sort
+./ansible/inventory.ini
+./salt/iptables/init.sls
+./salt/nginx/init.sls
+./salt/top.sls
+./screenshots/01-salt-ping.txt
+./screenshots/02-nginx-curl.txt
+./screenshots/03-iptables.txt
+./screenshots/04-salt-state.txt
+./screenshots/05-salt-states.txt
+./screenshots/06-project-structure.txt
+./screenshots/Architecture.dot
+./screenshots/Architecture.svg
+./screenshots/Challenges.dot
+./screenshots/Challenges.svg
+./screenshots/CloudInitProblem.dot
+./screenshots/CloudInitProblem.svg
+./screenshots/ExecutionFlow.dot
+./screenshots/ExecutionFlow.svg
+./screenshots/TechStack.dot
+./screenshots/TechStack.svg
+./terraform/cloud-init.yaml
+./terraform/main.tf
+./terraform/outputs.tf
+./terraform/.terraform.lock.hcl
+./terraform/terraform.tfstate
